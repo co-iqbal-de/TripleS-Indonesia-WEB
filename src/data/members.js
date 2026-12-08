@@ -1,0 +1,45 @@
+export const UNITS = [
+  { id: 'all', label: 'Semua (24 S)' },
+  // Contoh penambahan unit (sesuaikan dengan data resmi yang sudah diverifikasi):
+  { id: 'acid-angel-from-asia', label: 'Acid Angel from Asia' },
+  { id: 'krystal-eyes', label: '+(KR)ystal Eyes' },
+  { id: 'LOVElution', label: 'LOVElution' },
+  { id: 'EVOLution', label: 'EVOlution' },
+  { id: 'Aria', label: 'Aria' },
+  { id: 'Visionary Vision', label: 'Visionary Vision' },
+  { id: 'Hatchi∞!', label: 'Hatchi∞!' },
+  { id: 'Alpine%', label: 'Alpine%' },
+  { id: 'Sun', label: 'Sun' },
+  { id: 'Moon', label: 'Moon' },
+  { id: 'Neptune', label: 'Neptune' },
+  { id: 'Zenith', label: 'Zenith' },
+  { id: 'Aura', label: 'Aura' }
+]
+
+export const members = [
+  // Contoh pengisian units pada member (sesuaikan dengan data terverifikasi):
+  { id: 1, name: 'SeoYeon', number: 'S1', units: ['krystal-eyes', 'LOVElution', 'Neptune'] },
+  { id: 2, name: 'HyeRin', number: 'S2', units: ['acid-angel-from-asia', 'LOVElution', 'Visionary Vision', 'Sun'] },
+  { id: 3, name: 'JiWoo', number: 'S3', units: ['acid-angel-from-asia'] },
+  { id: 4, name: 'ChaeYeon', number: 'S4', units: ['krystal-eyes'] },
+  { id: 5, name: 'YooYeon', number: 'S5', units: ['acid-angel-from-asia'] },
+  { id: 6, name: 'SooMin', number: 'S6', units: ['acid-angel-from-asia'] },
+  { id: 7, name: 'NaKyoung', number: 'S7', units: ['acid-angel-from-asia'] },
+  { id: 8, name: 'YuBin', number: 'S8', units: [] },
+  { id: 9, name: 'Kaede', number: 'S9', units: [] },
+  { id: 10, name: 'DaHyun', number: 'S10', units: [] },
+  { id: 11, name: 'Kotone', number: 'S11', units: [] },
+  { id: 12, name: 'YeonJi', number: 'S12', units: [] },
+  { id: 13, name: 'Nien', number: 'S13', units: [] },
+  { id: 14, name: 'SoHyun', number: 'S14', units: [] },
+  { id: 15, name: 'Xinyu', number: 'S15', units: [] },
+  { id: 16, name: 'Mayu', number: 'S16', units: [] },
+  { id: 17, name: 'Lynn', number: 'S17', units: [] },
+  { id: 18, name: 'JooBin', number: 'S18', units: [] },
+  { id: 19, name: 'HaYeon', number: 'S19', units: [] },
+  { id: 20, name: 'ShiOn', number: 'S20', units: [] },
+  { id: 21, name: 'ChaeWon', number: 'S21', units: [] },
+  { id: 22, name: 'Sullin', number: 'S22', units: [] },
+  { id: 23, name: 'SeoAh', number: 'S23', units: [] },
+  { id: 24, name: 'JiYeon', number: 'S24', units: [] },
+]
