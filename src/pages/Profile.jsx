@@ -1,38 +1,119 @@
 import { useMemo, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { members } from '../data/members'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { members, UNITS } from '../data/members'
 import MemberCard from '../components/MemberCard'
 
-const FILTER_GROUPS = [
-  { id: 'all', label: 'Semua (24 S)' },
-  { id: 's1-s8', label: 'S1 – S8' },
-  { id: 's9-s16', label: 'S9 – S16' },
-  { id: 's17-s24', label: 'S17 – S24' },
-]
+const UNIT_DESCRIPTIONS = {
+  'acid-angel-from-asia': {
+    tagline: 'Dimension pertama tripleS',
+    description:
+      'Dimension perdana tripleS yang dibentuk melalui voting penggemar (Gravity) dengan karakter musik dan konsep khas unit pertama.',
+  },
+  'krystal-eyes': {
+    tagline: 'Dimension kedua dari Gravity perdana',
+    description:
+      'Dimension tripleS yang lahir bersamaan dengan Acid Angel from Asia dari hasil Gravity pertama, menghadirkan warna pop yang cerah.',
+  },
+  'acid-eyes': {
+    tagline: 'Kolaborasi Acid Angel from Asia & +(KR)ystal Eyes',
+    description:
+      'Unit gabungan yang mempertemukan formasi Acid Angel from Asia dan +(KR)ystal Eyes dalam satu proyek spesial.',
+  },
+  lovelution: {
+    tagline: 'Dimension tur & rilisan hasil Gravity',
+    description:
+      'Dimension beranggotakan 8 S yang dibentuk lewat pilihan WAV dan aktif dalam promosi rilisan maupun rangkaian tur.',
+  },
+  evolution: {
+    tagline: 'Dimension beranggotakan 8 S',
+    description:
+      'Dimension pasangan LOVElution dari rangkaian Gravity yang menghadirkan konsep dan warna musikal tersendiri.',
+  },
+  nxt: {
+    tagline: 'Unit perkenalan S17–S20',
+    description:
+      'Dimension yang menandai masuknya gelombang baru member tripleS (S17 hingga S20) ke dalam ekosistem grup.',
+  },
+  glow: {
+    tagline: 'Unit perkenalan S21–S24',
+    description:
+      'Dimension yang memperkenalkan empat member terakhir (S21 hingga S24) hingga melengkapi formasi penuh 24 S.',
+  },
+  aria: {
+    tagline: 'Dimension vokal balada tripleS',
+    description:
+      'Dimension yang berfokus pada kekuatan vokal dan lagu bernuansa balada/emosional yang dipilih oleh WAV.',
+  },
+  'visionary-vision': {
+    tagline: 'Dimension berbasis performa & tari (Dance Dimension)',
+    description:
+      'Dimension tripleS yang berfokus pada kekuatan performa panggung dan koreografi, beranggotakan 12 S pilihan melalui Gravity.',
+  },
+  hatchi: {
+    tagline: 'Dimension aktivitas Jepang tripleS',
+    description:
+      'Dimension yang dibentuk khusus untuk menjalankan aktivitas dan rilisan resmi tripleS di Jepang.',
+  },
+  alphie: {
+    tagline: 'Dimension tripleS',
+    description:
+      'Salah satu formasi Dimension tripleS yang menggabungkan kombinasi S pilihan untuk proyek khusus.',
+  },
+  aura: {
+    tagline: 'Dimension tripleS',
+    description:
+      'Formasi Dimension tripleS yang menghadirkan nuansa konsep dan komposisi member tersendiri.',
+  },
+  sun: {
+    tagline: 'Dimension proyek msnz',
+    description:
+      'Salah satu dari empat Dimension dalam proyek msnz tripleS dengan karakter visual dan musikal yang berbeda.',
+  },
+  moon: {
+    tagline: 'Dimension proyek msnz',
+    description:
+      'Salah satu dari empat Dimension dalam proyek msnz tripleS dengan identitas konsep tersendiri.',
+  },
+  neptune: {
+    tagline: 'Dimension proyek msnz',
+    description:
+      'Salah satu dari empat Dimension dalam proyek msnz tripleS dengan formasi S pilihan.',
+  },
+  zenith: {
+    tagline: 'Dimension proyek msnz',
+    description:
+      'Salah satu dari empat Dimension dalam proyek msnz tripleS yang melengkapi empat kutub konsep msnz.',
+  },
+}
 
 function getMemberSlug(member) {
   return `${member.number}-${member.name}`.toLowerCase()
 }
 
-function matchesFilterGroup(member, groupId) {
-  if (groupId === 'all') return true
-  if (groupId === 's1-s8') return member.id >= 1 && member.id <= 8
-  if (groupId === 's9-s16') return member.id >= 9 && member.id <= 16
-  if (groupId === 's17-s24') return member.id >= 17 && member.id <= 24
-  return true
-}
-
 function Profile() {
   const { memberSlug } = useParams()
+  const [searchParams, setSearchParams] = useSearchParams()
+  const initialUnit = searchParams.get('unit') || 'all'
+
   const [searchQuery, setSearchQuery] = useState('')
-  const [activeFilter, setActiveFilter] = useState('all')
+  const [activeUnit, setActiveUnit] = useState(initialUnit)
+
+  function handleSelectUnit(unitId) {
+    setActiveUnit(unitId)
+    if (unitId === 'all') {
+      setSearchParams({})
+    } else {
+      setSearchParams({ unit: unitId })
+    }
+  }
 
   const filteredMembers = useMemo(() => {
     const keyword = searchQuery.trim().toLowerCase()
 
     return members.filter((member) => {
-      const groupOk = matchesFilterGroup(member, activeFilter)
-      if (!groupOk) return false
+      const memberUnits = Array.isArray(member.units) ? member.units : []
+      const unitOk = activeUnit === 'all' || memberUnits.includes(activeUnit)
+      if (!unitOk) return false
       if (!keyword) return true
 
       return (
@@ -40,8 +121,9 @@ function Profile() {
         member.number.toLowerCase().includes(keyword)
       )
     })
-  }, [searchQuery, activeFilter])
+  }, [searchQuery, activeUnit])
 
+  // MODE 1: HALAMAN DETAIL MEMBER (/profile/:memberSlug)
   if (memberSlug) {
     const selectedMember = members.find(
       (member) => getMemberSlug(member) === memberSlug.toLowerCase()
@@ -56,9 +138,6 @@ function Profile() {
           <h1 className="mt-3 text-3xl font-semibold text-[#292326]">
             Member tidak ditemukan.
           </h1>
-          <p className="mt-3 text-sm leading-7 text-[#777176]">
-            Slug profil yang dibuka belum sesuai dengan daftar S1 hingga S24.
-          </p>
           <Link
             to="/profile"
             className="mt-6 inline-block bg-[#8b2436] px-5 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-white transition hover:bg-[#681a29]"
@@ -68,6 +147,15 @@ function Profile() {
         </section>
       )
     }
+
+    const memberUnitObjects = (selectedMember.units || []).map((unitId) => {
+      const found = UNITS.find((u) => u.id === unitId)
+      return {
+        id: unitId,
+        label: found ? found.label : unitId,
+        info: UNIT_DESCRIPTIONS[unitId] || null,
+      }
+    })
 
     return (
       <section className="mx-auto max-w-6xl px-6 py-16">
@@ -80,7 +168,7 @@ function Profile() {
 
         <div className="mt-8 grid gap-10 border border-[#e8e1e2] bg-white p-6 md:grid-cols-12 md:p-10">
           <div className="md:col-span-5">
-            <div className="flex aspect-[3/4] items-center justify-center border border-[#e8e1e2] bg-[#e8e1e2]">
+            <div className="flex aspect-3/4 items-center justify-center border border-[#e8e1e2] bg-[#d9d0d2]">
               <span className="text-6xl font-light text-[#8b2436]">
                 {selectedMember.number}
               </span>
@@ -97,10 +185,10 @@ function Profile() {
             </h1>
 
             <p className="mt-4 text-sm leading-7 text-[#777176]">
-              Halaman profil untuk {selectedMember.name} ({selectedMember.number})
-              disiapkan untuk memuat profil lengkap, fakta menarik, aktivitas dan
-              unit (Dimension), lagu yang diikuti, serta media terkait setelah
-              data terverifikasi dimasukkan.
+              {selectedMember.name} adalah member ke-{selectedMember.id} (
+              {selectedMember.number}) dari grup 24 anggota tripleS. Klik salah
+              satu unit di bawah untuk melihat penjelasan unit dan melihat
+              formasi membernya di halaman Profile.
             </p>
 
             <div className="mt-8 grid gap-4 border-t border-[#e8e1e2] pt-6 sm:grid-cols-2">
@@ -115,57 +203,64 @@ function Profile() {
 
               <div className="border border-[#e8e1e2] bg-[#f8f6f5] p-4">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#777176]">
-                  Nama Member
+                  Total Unit Tercatat
                 </p>
                 <p className="mt-1 text-base font-semibold text-[#292326]">
-                  {selectedMember.name}
+                  {memberUnitObjects.length} Dimension
                 </p>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
-          <div className="border border-[#e8e1e2] bg-white p-6">
-            <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-[#8b2436]">
-              Fakta Menarik & Profil
-            </h2>
-            <p className="mt-3 text-sm leading-6 text-[#777176]">
-              Akan diisi dengan informasi profil dan fakta yang telah diverifikasi
-              dari sumber resmi.
-            </p>
-          </div>
+        {/* Daftar Unit (Dimension) yang Diikuti Member Ini */}
+        <div className="mt-8 border border-[#e8e1e2] bg-white p-6 md:p-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8b2436]">
+            DIMENSION & UNIT
+          </p>
+          <h2 className="mt-1 text-2xl font-semibold text-[#292326]">
+            Unit yang Diikuti {selectedMember.name}
+          </h2>
 
-          <div className="border border-[#e8e1e2] bg-white p-6">
-            <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-[#8b2436]">
-              Aktivitas & Unit (Dimension)
-            </h2>
+          {memberUnitObjects.length === 0 ? (
             <p className="mt-3 text-sm leading-6 text-[#777176]">
-              Akan diisi dengan riwayat unit dan aktivitas resmi member.
+              Belum ada data unit yang tercatat untuk {selectedMember.name}.
             </p>
-          </div>
-
-          <div className="border border-[#e8e1e2] bg-white p-6">
-            <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-[#8b2436]">
-              Lagu yang Pernah Diikuti
-            </h2>
-            <p className="mt-3 text-sm leading-6 text-[#777176]">
-              Akan dihubungkan dengan katalog lagu dan rilisan pada halaman Music.
-            </p>
-          </div>
-
-          <div className="border border-[#e8e1e2] bg-white p-6">
-            <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-[#8b2436]">
-              Foto & Video Terkait
-            </h2>
-            <p className="mt-3 text-sm leading-6 text-[#777176]">
-              Akan merujuk pada tautan atau embed resmi yang terverifikasi.
-            </p>
-          </div>
+          ) : (
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
+              {memberUnitObjects.map((unit) => (
+                <Link
+                  key={unit.id}
+                  to={`/profile?unit=${unit.id}`}
+                  className="group border border-[#e8e1e2] bg-[#f8f6f5] p-5 transition hover:border-[#8b2436]"
+                >
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-lg font-semibold text-[#292326] group-hover:text-[#8b2436]">
+                      {unit.label}
+                    </h3>
+                    <span className="text-xs font-semibold text-[#8b2436]">
+                      Lihat Line-up →
+                    </span>
+                  </div>
+                  {unit.info && (
+                    <p className="mt-2 text-xs leading-6 text-[#777176]">
+                      {unit.info.description}
+                    </p>
+                  )}
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
       </section>
     )
   }
+
+  // MODE 2: DAFTAR 24 MEMBER + FILTER & PENJELASAN UNIT
+  const activeUnitObj =
+    activeUnit !== 'all' ? UNITS.find((u) => u.id === activeUnit) : null
+  const activeUnitInfo =
+    activeUnit !== 'all' ? UNIT_DESCRIPTIONS[activeUnit] : null
 
   return (
     <section className="mx-auto max-w-7xl px-6 py-16">
@@ -179,12 +274,14 @@ function Profile() {
         </h1>
 
         <p className="mt-4 max-w-2xl text-sm leading-7 text-[#777176]">
-          Jelajahi seluruh 24 member tripleS (S1–S24). Gunakan pencarian nama atau
-          nomor S, serta filter rentang member di bawah ini.
+          Pilih unit (Dimension) untuk membaca pengenalan unit dan melihat
+          formasi membernya, atau klik kartu member untuk membuka profil
+          detail.
         </p>
       </div>
 
-      <div className="mb-10 flex flex-col gap-4 border-y border-[#e8e1e2] bg-white p-5 md:flex-row md:items-center md:justify-between">
+      {/* Filter Unit & Search */}
+      <div className="mb-8 flex flex-col gap-4 border-y border-[#e8e1e2] bg-white p-5">
         <div className="w-full md:max-w-sm">
           <label htmlFor="member-search" className="sr-only">
             Cari member berdasarkan nama atau nomor S
@@ -200,36 +297,62 @@ function Profile() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {FILTER_GROUPS.map((group) => {
-            const isActive = activeFilter === group.id
+          {UNITS.map((unit) => {
+            const isActive = activeUnit === unit.id
             return (
               <button
-                key={group.id}
+                key={unit.id}
                 type="button"
-                onClick={() => setActiveFilter(group.id)}
+                onClick={() => handleSelectUnit(unit.id)}
                 className={`px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition ${
                   isActive
                     ? 'bg-[#8b2436] text-white'
                     : 'border border-[#e8e1e2] bg-[#f8f6f5] text-[#292326] hover:border-[#8b2436] hover:text-[#8b2436]'
                 }`}
               >
-                {group.label}
+                {unit.label}
               </button>
             )
           })}
         </div>
       </div>
 
+      {/* PANEL PENGENALAN UNIT SAAT UNIT TERTENTU DIPILIH (TANPA KOTAK LIST GANDA) */}
+      {activeUnitObj && (
+        <div className="mb-10 border-l-4 border-[#8b2436] bg-white p-6 shadow-xs md:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8b2436]">
+                {activeUnitInfo?.tagline || 'Dimension tripleS'}
+              </p>
+              <h2 className="mt-1 text-2xl font-semibold text-[#292326] md:text-3xl">
+                {activeUnitObj.label}
+              </h2>
+            </div>
+
+            <span className="bg-[#f8f6f5] px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#292326]">
+              {filteredMembers.length} Member
+            </span>
+          </div>
+
+          <p className="mt-3 max-w-3xl text-sm leading-7 text-[#777176]">
+            {activeUnitInfo?.description ||
+              `Menampilkan daftar member tripleS yang tergabung dalam unit ${activeUnitObj.label}.`}
+          </p>
+        </div>
+      )}
+
+      {/* Grid Kartu Member */}
       {filteredMembers.length === 0 ? (
         <div className="border border-[#e8e1e2] bg-white p-10 text-center">
           <p className="text-base font-semibold text-[#292326]">
-            Tidak ada member yang cocok dengan pencarian atau filter.
+            Tidak ada member yang cocok dengan pencarian atau filter unit.
           </p>
           <button
             type="button"
             onClick={() => {
               setSearchQuery('')
-              setActiveFilter('all')
+              handleSelectUnit('all')
             }}
             className="mt-4 border border-[#e8e1e2] bg-[#f8f6f5] px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#8b2436]"
           >
@@ -237,7 +360,7 @@ function Profile() {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
           {filteredMembers.map((member) => (
             <MemberCard key={member.id} member={member} />
           ))}
