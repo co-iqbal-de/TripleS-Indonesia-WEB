@@ -33,6 +33,85 @@ a {
   font: inherit;
 }
 
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, Arial, sans-serif;
+
+  color-scheme: dark;
+
+  --color-background: #151313;
+  --color-surface: #1d191a;
+  --color-surface-soft: #252020;
+  --color-foreground: #eee9e6;
+  --color-primary: #80515b;
+  --color-primary-hover: #a66c79;
+  --color-border: #393032;
+  --color-muted: #a69b9b;
+  --color-white: #f5f0ed;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--color-primary-hover);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--color-primary);
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #151313;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #514044;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #80515b;
+}
+
 a {
   color: inherit;
   text-decoration: none;

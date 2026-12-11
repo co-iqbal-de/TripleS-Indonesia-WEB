@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import ot24Wallpaper from '../assets/ot24.jpeg'
 
 const MUSIC_CATEGORIES = [
   { id: 'all', label: 'ALL' },
@@ -74,6 +75,13 @@ function Music() {
   }, [selectedCategory])
 
   return (
+    <div className="relative min-h-screen bg-[#171415] text-white">
+      {/* Wallpaper halus */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center opacity-10"
+        style={{ backgroundImage: `url(${ot24Wallpaper})` }}
+      />
     <div className="min-h-screen bg-[#cdc3c6] py-14 text-[#292326]">
       <div className="mx-auto max-w-6xl px-6">
         <div className="text-center">
@@ -102,6 +110,8 @@ function Music() {
             })}
           </div>
         </div>
+
+        <div className="relative z-10">
 
         {/* Grid Minimalis Ala Official JP */}
         <div className="mt-10 grid gap-7 md:grid-cols-2">
@@ -195,6 +205,9 @@ function Music() {
         </div>
       )}
     </div>
+  )
+  </div>
+  </div>
   )
 }
 

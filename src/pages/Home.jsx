@@ -1,6 +1,90 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { members, UNITS } from '../data/members'
+import ot24Wallpaper from '../assets/ot24.jpeg'
+
+const HERO_WALLPAPER_URL = ot24Wallpaper
+
+const SOCIAL_BAR = [
+  {
+    id: 'x-global',
+    name: 'X Global',
+    label: 'Global',
+    href: 'https://x.com/triplescosmos',
+    type: 'x',
+  },
+  {
+    id: 'x-japan',
+    name: 'X Japan',
+    label: 'Japan',
+    href: 'https://x.com/triples_JAPAN',
+    type: 'x',
+  },
+  {
+    id: 'instagram',
+    name: 'Instagram',
+    label: '',
+    href: 'https://www.instagram.com/triplescosmos/',
+    type: 'instagram',
+  },
+  {
+    id: 'tiktok',
+    name: 'TikTok',
+    label: '',
+    href: 'https://www.tiktok.com/@triplescosmos',
+    type: 'tiktok',
+  },
+  {
+    id: 'discord',
+    name: 'Discord',
+    label: '',
+    href: 'https://discord.com/invite/triplescosmos',
+    type: 'discord',
+  },
+  {
+    id: 'youtube',
+    name: 'YouTube',
+    label: '',
+    href: 'https://www.youtube.com/@triplescosmos',
+    type: 'youtube',
+  },
+]
+
+function SocialIcon({ type }) {
+  switch (type) {
+    case 'x':
+      return (
+        <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+        </svg>
+      )
+    case 'instagram':
+      return (
+        <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+        </svg>
+      )
+    case 'tiktok':
+      return (
+        <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+        </svg>
+      )
+    case 'discord':
+      return (
+        <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
+          <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
+        </svg>
+      )
+    case 'youtube':
+    default:
+      return (
+        <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
+          <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+        </svg>
+      )
+  }
+}
 
 const HOME_NEWS = [
   {
@@ -81,58 +165,80 @@ function Home() {
     : []
 
   return (
-    <div className="bg-[#f8f6f5] text-[#292326]">
-      {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden bg-[#1e1a1c] text-white">
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-10 top-0 select-none text-[180px] font-bold leading-none tracking-tighter text-white/[0.03] md:text-[280px]"
-        >
-          S
-        </span>
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-12 right-0 select-none text-[180px] font-bold leading-none tracking-tighter text-white/[0.03] md:text-[280px]"
-        >
-          24
-        </span>
+    <div className="relative bg-[#f8f6f5] text-[#292326]">
+      {/* WALLPAPER FOTO SAAT DI-SCROLL */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center opacity-35 transition-opacity duration-300"
+        style={{ backgroundImage: `url(${HERO_WALLPAPER_URL})` }}
+      />
 
-        <div className="relative mx-auto max-w-6xl px-6 py-12 md:py-16">
-          <div className="relative flex aspect-[16/9] w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#352d31] via-[#292326] to-[#1a1618] px-6 text-center shadow-2xl">
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(139,36,54,0.22),transparent_68%)]" />
+      {/* 1. HERO SECTION (FOTO OT24 BERSIH TANPA MENUTUPI TENGAH) */}
+      <section className="relative z-10 bg-[#171415] text-white">
+        <div className="mx-auto max-w-6xl px-6 py-10 md:py-14">
+          {/* Header kecil di atas foto */}
+          <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-white/60">
+                INDONESIA · NON-OFFICIAL FAN ARCHIVE
+              </p>
+              <h1 className="mt-1 text-3xl font-semibold tracking-tight text-white md:text-4xl">
+                tripleS
+              </h1>
+            </div>
 
-            <p className="relative text-[11px] font-semibold uppercase tracking-[0.36em] text-white/60">
-              INDONESIA · NON-OFFICIAL FAN ARCHIVE
-            </p>
-
-            <h1 className="relative mt-4 text-5xl font-semibold tracking-tight text-white sm:text-7xl md:text-8xl">
-              tripleS
-            </h1>
-
-            <p className="relative mt-4 text-xs uppercase tracking-[0.28em] text-white/75">
-              The Idol of All Possibilities · 24 S
-            </p>
-
-            <div className="relative mt-8 flex flex-wrap items-center justify-center gap-3">
+            <div className="flex flex-wrap gap-2.5">
               <a
                 href="#home-profile"
-                className="border border-white/40 bg-transparent px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-white transition duration-200 hover:border-[#8b2436] hover:bg-[#8b2436] hover:text-white"
+                className="border border-white/35 bg-transparent px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white transition duration-200 hover:border-[#8b2436] hover:bg-[#8b2436]"
               >
                 Explore 24 S
               </a>
               <Link
                 to="/universe"
-                className="border border-white/20 bg-white/5 px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-white/85 transition duration-200 hover:border-white hover:bg-white/15 hover:text-white"
+                className="border border-white/15 bg-white/5 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/85 transition duration-200 hover:border-white hover:bg-white/15 hover:text-white"
               >
                 Universe
               </Link>
             </div>
           </div>
+
+          {/* Bingkai Foto Grup Utama Bersih */}
+          <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#262023] shadow-2xl">
+            <img
+              src={HERO_WALLPAPER_URL}
+              alt="tripleS OT24 official group visual"
+              className="h-full w-full object-cover object-center"
+            />
+          </div>
+
+          {/* Baris Sosmed Proporsional di Bawah Foto */}
+          <div className="mt-7 flex flex-wrap items-start justify-center gap-6 sm:gap-8">
+            {SOCIAL_BAR.map((item) => (
+              <a
+                key={item.id}
+                href={item.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={item.name}
+                className="group flex flex-col items-center text-white/90 transition duration-200 hover:text-[#e8a0ad]"
+              >
+                <span className="flex h-6 items-center justify-center">
+                  <SocialIcon type={item.type} />
+                </span>
+                {item.label && (
+                  <span className="mt-1 text-[10px] font-normal tracking-[0.06em] text-white/80 group-hover:text-[#e8a0ad]">
+                    {item.label}
+                  </span>
+                )}
+              </a>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* 2. NEWS SECTION (ANIMASI BUKA-TUTUP SMOOTH) */}
-      <section className="bg-[#e8e1e2]/65 py-16">
+      <section className="relative z-10 bg-[#e8e1e2]/40 py-16 backdrop-blur-[1px]">
         <div className="mx-auto max-w-5xl px-6">
           <div className="text-center">
             <h2 className="text-3xl font-semibold tracking-tight text-[#292326] md:text-4xl">
@@ -203,7 +309,7 @@ function Home() {
       </section>
 
       {/* 3. MOVIE SECTION */}
-      <section className="bg-[#f8f6f5] py-16">
+      <section className="relative z-10 bg-[#f8f6f5]/85 py-16 backdrop-blur-[1px]">
         <div className="mx-auto max-w-6xl px-6">
           <div className="text-center">
             <h2 className="text-3xl font-semibold tracking-tight text-[#292326] md:text-4xl">
@@ -261,7 +367,7 @@ function Home() {
       </section>
 
       {/* 4. PROFILE SECTION (HOVER SEPERTI FOTO KE-4) */}
-      <section id="home-profile" className="bg-[#e8e1e2]/60 py-16">
+      <section id="home-profile" className="relative z-10 bg-[#e8e1e2]/40 py-16 backdrop-blur-[1px]">
         <div className="mx-auto max-w-6xl px-6">
           <div className="text-center">
             <h2 className="text-3xl font-semibold tracking-tight text-[#292326] md:text-4xl">
@@ -277,21 +383,18 @@ function Home() {
                 onClick={() => setSelectedMember(member)}
                 className="group relative flex aspect-[3/4] flex-col justify-between overflow-hidden bg-[#d5cbcd] text-left focus:outline-none"
               >
-                {/* Nomor S pojok kanan atas saat keadaan normal */}
                 <div className="relative z-10 flex justify-end p-4 transition-opacity duration-300 group-hover:opacity-0">
                   <span className="text-lg font-medium tracking-wider text-white drop-shadow-sm sm:text-2xl">
                     {member.number}
                   </span>
                 </div>
 
-                {/* Overlay lembut saat hover (seperti S3 JiWoo di foto ke-4) */}
                 <div className="absolute inset-0 flex items-center justify-center bg-[#b9adb0]/65 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                   <span className="text-5xl font-light tracking-wider text-white sm:text-6xl">
                     {member.number}
                   </span>
                 </div>
 
-                {/* Bar nama bagian bawah */}
                 <div className="relative z-10 bg-[#9d8f93]/85 px-3 py-3 text-center text-white backdrop-blur-[1px]">
                   <p className="text-sm font-medium tracking-wide sm:text-base">
                     {member.name}
@@ -308,7 +411,7 @@ function Home() {
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              className="inline-block border border-[#292326] bg-white px-10 py-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#292326] transition duration-200 hover:border-[#8b2436] hover:bg-[#8b2436] hover:text-white"
+              className="rounded-full inline-block border border-[#292326] bg-white px-10 py-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#292326] transition duration-200 hover:border-[#8b2436] hover:bg-[#8b2436] hover:text-white"
             >
               TOP
             </button>
@@ -335,7 +438,6 @@ function Home() {
               ×
             </button>
 
-            {/* Kolom Kiri: Area Foto / Visual Member */}
             <div className="flex min-h-[280px] flex-col items-center justify-center bg-[#cfc4c7] p-8 md:min-h-[420px]">
               <span className="text-6xl font-light tracking-wider text-white sm:text-7xl">
                 {selectedMember.number}
@@ -345,7 +447,6 @@ function Home() {
               </span>
             </div>
 
-            {/* Kolom Kanan: Panel Putih Bersih Ala Foto ke-3 */}
             <div className="flex flex-col items-center justify-center bg-white px-8 py-12 text-center md:px-12">
               <p className="text-3xl font-light tracking-wider text-[#8b8286]">
                 {selectedMember.number}

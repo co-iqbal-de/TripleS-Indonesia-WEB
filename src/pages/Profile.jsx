@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { members, UNITS } from '../data/members'
 import MemberCard from '../components/MemberCard'
+import ot24Wallpaper from '../assets/ot24.jpeg'
 
 const UNIT_DESCRIPTIONS = {
   'acid-angel-from-asia': {
@@ -131,20 +132,27 @@ function Profile() {
 
     if (!selectedMember) {
       return (
-        <section className="mx-auto max-w-4xl px-6 py-20">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#8b2436]">
-            Not Found
-          </p>
-          <h1 className="mt-3 text-3xl font-semibold text-[#292326]">
-            Member tidak ditemukan.
-          </h1>
-          <Link
-            to="/profile"
-            className="mt-6 inline-block bg-[#8b2436] px-5 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-white transition hover:bg-[#681a29]"
-          >
-            ← Kembali ke Profile
-          </Link>
-        </section>
+        <div className="relative min-h-screen bg-[#171415] text-white">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center opacity-10"
+            style={{ backgroundImage: `url(${ot24Wallpaper})` }}
+          />
+          <section className="relative z-10 mx-auto max-w-4xl px-6 py-20">
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#e8a0ad]">
+              Not Found
+            </p>
+            <h1 className="mt-3 text-3xl font-semibold text-white">
+              Member tidak ditemukan.
+            </h1>
+            <Link
+              to="/profile"
+              className="mt-6 inline-block rounded-full bg-[#8b2436] px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-white transition hover:bg-[#681a29]"
+            >
+              ← Kembali ke Profile
+            </Link>
+          </section>
+        </div>
       )
     }
 
@@ -158,101 +166,113 @@ function Profile() {
     })
 
     return (
-      <section className="mx-auto max-w-6xl px-6 py-16">
-        <Link
-          to="/profile"
-          className="inline-block text-xs font-semibold uppercase tracking-[0.18em] text-[#8b2436] hover:underline"
-        >
-          ← Kembali ke Semua Member
-        </Link>
+      <div className="relative min-h-screen bg-[#171415] text-white">
+        {/* Wallpaper halus */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center opacity-10"
+          style={{ backgroundImage: `url(${ot24Wallpaper})` }}
+        />
 
-        <div className="mt-8 grid gap-10 border border-[#e8e1e2] bg-white p-6 md:grid-cols-12 md:p-10">
-          <div className="md:col-span-5">
-            <div className="flex aspect-3/4 items-center justify-center border border-[#e8e1e2] bg-[#d9d0d2]">
-              <span className="text-6xl font-light text-[#8b2436]">
-                {selectedMember.number}
-              </span>
-            </div>
-          </div>
+        {/* Konten detail member di atas wallpaper */}
+        <div className="relative z-10">
+          <section className="mx-auto max-w-6xl px-6 py-16">
+            <Link
+              to="/profile"
+              className="inline-block rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#e8a0ad] transition hover:border-[#e8a0ad] hover:bg-white/20"
+            >
+              ← Kembali ke Semua Member
+            </Link>
 
-          <div className="flex flex-col justify-center md:col-span-7">
-            <span className="inline-block w-fit bg-[#f8f6f5] px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em] text-[#8b2436]">
-              {selectedMember.number}
-            </span>
+            <div className="mt-8 grid gap-10 rounded-2xl border border-[#e8e1e2] bg-white/95 p-6 md:grid-cols-12 md:p-10">
+              <div className="md:col-span-5">
+                <div className="flex aspect-3/4 items-center justify-center rounded-xl border border-[#e8e1e2] bg-[#d9d0d2]">
+                  <span className="text-6xl font-light text-[#8b2436]">
+                    {selectedMember.number}
+                  </span>
+                </div>
+              </div>
 
-            <h1 className="mt-4 text-4xl font-semibold tracking-tight text-[#292326] md:text-5xl">
-              {selectedMember.name}
-            </h1>
-
-            <p className="mt-4 text-sm leading-7 text-[#777176]">
-              {selectedMember.name} adalah member ke-{selectedMember.id} (
-              {selectedMember.number}) dari grup 24 anggota tripleS. Klik salah
-              satu unit di bawah untuk melihat penjelasan unit dan melihat
-              formasi membernya di halaman Profile.
-            </p>
-
-            <div className="mt-8 grid gap-4 border-t border-[#e8e1e2] pt-6 sm:grid-cols-2">
-              <div className="border border-[#e8e1e2] bg-[#f8f6f5] p-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#777176]">
-                  Nomor S
-                </p>
-                <p className="mt-1 text-base font-semibold text-[#292326]">
+              <div className="flex flex-col justify-center md:col-span-7">
+                <span className="inline-block w-fit rounded-full bg-[#f8f6f5] px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.22em] text-[#8b2436]">
                   {selectedMember.number}
-                </p>
-              </div>
+                </span>
 
-              <div className="border border-[#e8e1e2] bg-[#f8f6f5] p-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#777176]">
-                  Total Unit Tercatat
-                </p>
-                <p className="mt-1 text-base font-semibold text-[#292326]">
-                  {memberUnitObjects.length} Dimension
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
+                <h1 className="mt-4 text-4xl font-semibold tracking-tight text-[#292326] md:text-5xl">
+                  {selectedMember.name}
+                </h1>
 
-        {/* Daftar Unit (Dimension) yang Diikuti Member Ini */}
-        <div className="mt-8 border border-[#e8e1e2] bg-white p-6 md:p-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8b2436]">
-            DIMENSION & UNIT
-          </p>
-          <h2 className="mt-1 text-2xl font-semibold text-[#292326]">
-            Unit yang Diikuti {selectedMember.name}
-          </h2>
+                <p className="mt-4 text-sm leading-7 text-[#777176]">
+                  {selectedMember.name} adalah member ke-{selectedMember.id} (
+                  {selectedMember.number}) dari grup 24 anggota tripleS. Klik salah
+                  satu unit di bawah untuk melihat penjelasan unit dan melihat
+                  formasi membernya di halaman Profile.
+                </p>
 
-          {memberUnitObjects.length === 0 ? (
-            <p className="mt-3 text-sm leading-6 text-[#777176]">
-              Belum ada data unit yang tercatat untuk {selectedMember.name}.
-            </p>
-          ) : (
-            <div className="mt-6 grid gap-4 md:grid-cols-2">
-              {memberUnitObjects.map((unit) => (
-                <Link
-                  key={unit.id}
-                  to={`/profile?unit=${unit.id}`}
-                  className="group border border-[#e8e1e2] bg-[#f8f6f5] p-5 transition hover:border-[#8b2436]"
-                >
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-lg font-semibold text-[#292326] group-hover:text-[#8b2436]">
-                      {unit.label}
-                    </h3>
-                    <span className="text-xs font-semibold text-[#8b2436]">
-                      Lihat Line-up →
-                    </span>
-                  </div>
-                  {unit.info && (
-                    <p className="mt-2 text-xs leading-6 text-[#777176]">
-                      {unit.info.description}
+                <div className="mt-8 grid gap-4 border-t border-[#e8e1e2] pt-6 sm:grid-cols-2">
+                  <div className="rounded-xl border border-[#e8e1e2] bg-[#f8f6f5]/95 p-4">
+                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#777176]">
+                      Nomor S
                     </p>
-                  )}
-                </Link>
-              ))}
+                    <p className="mt-1 text-base font-semibold text-[#292326]">
+                      {selectedMember.number}
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl border border-[#e8e1e2] bg-[#f8f6f5]/95 p-4">
+                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#777176]">
+                      Total Unit Tercatat
+                    </p>
+                    <p className="mt-1 text-base font-semibold text-[#292326]">
+                      {memberUnitObjects.length} Dimension
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
-          )}
+
+            {/* Daftar Unit (Dimension) yang Diikuti Member Ini */}
+            <div className="mt-8 rounded-2xl border border-[#e8e1e2] bg-white/95 p-6 md:p-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8b2436]">
+                DIMENSION & UNIT
+              </p>
+              <h2 className="mt-1 text-2xl font-semibold text-[#292326]">
+                Unit yang Diikuti {selectedMember.name}
+              </h2>
+
+              {memberUnitObjects.length === 0 ? (
+                <p className="mt-3 text-sm leading-6 text-[#777176]">
+                  Belum ada data unit yang tercatat untuk {selectedMember.name}.
+                </p>
+              ) : (
+                <div className="mt-6 grid gap-4 md:grid-cols-2">
+                  {memberUnitObjects.map((unit) => (
+                    <Link
+                      key={unit.id}
+                      to={`/profile?unit=${unit.id}`}
+                      className="group rounded-xl border border-[#e8e1e2] bg-[#f8f6f5]/95 p-5 transition hover:border-[#8b2436]"
+                    >
+                      <div className="flex items-center justify-between">
+                        <h3 className="text-lg font-semibold text-[#292326] group-hover:text-[#8b2436]">
+                          {unit.label}
+                        </h3>
+                        <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#8b2436] transition group-hover:bg-[#8b2436] group-hover:text-white">
+                          Lihat Line-up →
+                        </span>
+                      </div>
+                      {unit.info && (
+                        <p className="mt-2 text-xs leading-6 text-[#777176]">
+                          {unit.info.description}
+                        </p>
+                      )}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          </section>
         </div>
-      </section>
+      </div>
     )
   }
 
@@ -263,110 +283,122 @@ function Profile() {
     activeUnit !== 'all' ? UNIT_DESCRIPTIONS[activeUnit] : null
 
   return (
-    <section className="mx-auto max-w-7xl px-6 py-16">
-      <div className="mb-10">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#8b2436]">
-          Profile
-        </p>
+    <div className="relative min-h-screen bg-[#171415] text-white">
+      {/* Wallpaper halus */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center opacity-10"
+        style={{ backgroundImage: `url(${ot24Wallpaper})` }}
+      />
 
-        <h1 className="text-3xl font-semibold tracking-tight text-[#292326] md:text-5xl">
-          The 24 S of tripleS
-        </h1>
+      {/* Konten halaman di atas wallpaper */}
+      <div className="relative z-10">
+        <section className="mx-auto max-w-7xl px-6 py-16">
+          <div className="mb-10">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#e8a0ad]">
+              Profile
+            </p>
 
-        <p className="mt-4 max-w-2xl text-sm leading-7 text-[#777176]">
-          Pilih unit (Dimension) untuk membaca pengenalan unit dan melihat
-          formasi membernya, atau klik kartu member untuk membuka profil
-          detail.
-        </p>
-      </div>
+            <h1 className="text-3xl font-semibold tracking-tight text-white md:text-5xl">
+              The 24 S of tripleS
+            </h1>
 
-      {/* Filter Unit & Search */}
-      <div className="mb-8 flex flex-col gap-4 border-y border-[#e8e1e2] bg-white p-5">
-        <div className="w-full md:max-w-sm">
-          <label htmlFor="member-search" className="sr-only">
-            Cari member berdasarkan nama atau nomor S
-          </label>
-          <input
-            id="member-search"
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Cari nama atau nomor S (mis. S1, SeoYeon)..."
-            className="w-full border border-[#e8e1e2] bg-[#f8f6f5] px-4 py-2.5 text-sm text-[#292326] placeholder:text-[#777176] focus:border-[#8b2436] focus:outline-none"
-          />
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          {UNITS.map((unit) => {
-            const isActive = activeUnit === unit.id
-            return (
-              <button
-                key={unit.id}
-                type="button"
-                onClick={() => handleSelectUnit(unit.id)}
-                className={`px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition ${
-                  isActive
-                    ? 'bg-[#8b2436] text-white'
-                    : 'border border-[#e8e1e2] bg-[#f8f6f5] text-[#292326] hover:border-[#8b2436] hover:text-[#8b2436]'
-                }`}
-              >
-                {unit.label}
-              </button>
-            )
-          })}
-        </div>
-      </div>
-
-      {/* PANEL PENGENALAN UNIT SAAT UNIT TERTENTU DIPILIH (TANPA KOTAK LIST GANDA) */}
-      {activeUnitObj && (
-        <div className="mb-10 border-l-4 border-[#8b2436] bg-white p-6 shadow-xs md:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8b2436]">
-                {activeUnitInfo?.tagline || 'Dimension tripleS'}
-              </p>
-              <h2 className="mt-1 text-2xl font-semibold text-[#292326] md:text-3xl">
-                {activeUnitObj.label}
-              </h2>
-            </div>
-
-            <span className="bg-[#f8f6f5] px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#292326]">
-              {filteredMembers.length} Member
-            </span>
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-white/80">
+              Pilih unit (Dimension) untuk membaca pengenalan unit dan melihat
+              formasi membernya, atau klik kartu member untuk membuka profil
+              detail.
+            </p>
           </div>
 
-          <p className="mt-3 max-w-3xl text-sm leading-7 text-[#777176]">
-            {activeUnitInfo?.description ||
-              `Menampilkan daftar member tripleS yang tergabung dalam unit ${activeUnitObj.label}.`}
-          </p>
-        </div>
-      )}
+          {/* Filter Unit & Search */}
+          <div className="mb-8 flex flex-col gap-4 rounded-2xl border border-[#e8e1e2] bg-white/95 p-5">
+            <div className="w-full md:max-w-sm">
+              <label htmlFor="member-search" className="sr-only">
+                Cari member berdasarkan nama atau nomor S
+              </label>
+              <input
+                id="member-search"
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Cari nama atau nomor S (mis. S1, SeoYeon)..."
+                className="w-full rounded-full border border-[#e8e1e2] bg-[#f8f6f5] px-4 py-2.5 text-sm text-[#292326] placeholder:text-[#777176] focus:border-[#8b2436] focus:outline-none"
+              />
+            </div>
 
-      {/* Grid Kartu Member */}
-      {filteredMembers.length === 0 ? (
-        <div className="border border-[#e8e1e2] bg-white p-10 text-center">
-          <p className="text-base font-semibold text-[#292326]">
-            Tidak ada member yang cocok dengan pencarian atau filter unit.
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              setSearchQuery('')
-              handleSelectUnit('all')
-            }}
-            className="mt-4 border border-[#e8e1e2] bg-[#f8f6f5] px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#8b2436]"
-          >
-            Reset Pencarian & Filter
-          </button>
-        </div>
-      ) : (
-        <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-          {filteredMembers.map((member) => (
-            <MemberCard key={member.id} member={member} />
-          ))}
-        </div>
-      )}
-    </section>
+            <div className="flex flex-wrap items-center gap-2">
+              {UNITS.map((unit) => {
+                const isActive = activeUnit === unit.id
+                return (
+                  <button
+                    key={unit.id}
+                    type="button"
+                    onClick={() => handleSelectUnit(unit.id)}
+                    className={`rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition ${
+                      isActive
+                        ? 'bg-[#8b2436] text-white'
+                        : 'border border-[#e8e1e2] bg-[#f8f6f5] text-[#292326] hover:border-[#8b2436] hover:text-[#8b2436]'
+                    }`}
+                  >
+                    {unit.label}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+
+          {/* PANEL PENGENALAN UNIT SAAT UNIT TERTENTU DIPILIH (TANPA KOTAK LIST GANDA) */}
+          {activeUnitObj && (
+            <div className="mb-10 rounded-2xl border-l-4 border-[#8b2436] bg-white/95 p-6 shadow-xs md:p-8">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8b2436]">
+                    {activeUnitInfo?.tagline || 'Dimension tripleS'}
+                  </p>
+                  <h2 className="mt-1 text-2xl font-semibold text-[#292326] md:text-3xl">
+                    {activeUnitObj.label}
+                  </h2>
+                </div>
+
+                <span className="rounded-full bg-[#f8f6f5] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#292326]">
+                  {filteredMembers.length} Member
+                </span>
+              </div>
+
+              <p className="mt-3 max-w-3xl text-sm leading-7 text-[#777176]">
+                {activeUnitInfo?.description ||
+                  `Menampilkan daftar member tripleS yang tergabung dalam unit ${activeUnitObj.label}.`}
+              </p>
+            </div>
+          )}
+
+          {/* Grid Kartu Member */}
+          {filteredMembers.length === 0 ? (
+            <div className="rounded-2xl border border-[#e8e1e2] bg-white/95 p-10 text-center">
+              <p className="text-base font-semibold text-[#292326]">
+                Tidak ada member yang cocok dengan pencarian atau filter unit.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery('')
+                  handleSelectUnit('all')
+                }}
+                className="mt-4 rounded-full border border-[#e8e1e2] bg-[#f8f6f5] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.15em] text-[#8b2436] transition hover:border-[#8b2436] hover:bg-[#8b2436] hover:text-white"
+              >
+                Reset Pencarian & Filter
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+              {filteredMembers.map((member) => (
+                <MemberCard key={member.id} member={member} />
+              ))}
+            </div>
+          )}
+        </section>
+      </div>
+    </div>
   )
 }
 

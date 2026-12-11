@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import ot24Wallpaper from '../assets/ot24.jpeg'
 
 const UNIVERSE_CONCEPTS = [
   {
@@ -76,101 +77,114 @@ const TIMELINE_MILESTONES = [
 
 function Universe() {
   return (
-    <div className="mx-auto max-w-7xl px-6 py-16">
-      <div className="max-w-3xl">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#8b2436]">
-          Universe
-        </p>
+    <div className="relative min-h-screen bg-[#171415] text-white">
+      {/* Wallpaper halus */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center opacity-10"
+        style={{ backgroundImage: `url(${ot24Wallpaper})` }}
+      />
 
-        <h1 className="text-3xl font-semibold tracking-tight text-[#292326] md:text-5xl">
-          Memahami Dunia & Konsep tripleS
-        </h1>
+      {/* Konten halaman di atas wallpaper */}
+      <div className="relative z-10">
+        <div className="mx-auto max-w-7xl px-6 py-16">
+          <div className="max-w-3xl">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#e8a0ad]">
+              Universe
+            </p>
 
-        <p className="mt-4 text-sm leading-7 text-[#777176] md:text-base">
-          Panduan ringkas berbahasa Indonesia untuk memahami istilah kunci
-          tripleS—mulai dari 24 S dan Dimension hingga Gravity, Objekt, dan
-          COSMO.
-        </p>
-      </div>
+            <h1 className="text-3xl font-semibold tracking-tight text-white md:text-5xl">
+              Memahami Dunia & Konsep tripleS
+            </h1>
 
-      <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {UNIVERSE_CONCEPTS.map((item) => (
-          <article
-            key={item.title}
-            className="flex flex-col justify-between border border-[#e8e1e2] bg-white p-6"
-          >
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8b2436]">
-                {item.code}
+            <p className="mt-4 text-sm leading-7 text-white/80 md:text-base">
+              Panduan ringkas berbahasa Indonesia untuk memahami istilah kunci
+              tripleS—mulai dari 24 S dan Dimension hingga Gravity, Objekt, dan
+              COSMO.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {UNIVERSE_CONCEPTS.map((item) => (
+              <article
+                key={item.title}
+                className="flex flex-col justify-between rounded-2xl border border-[#e8e1e2] bg-white/95 p-6"
+              >
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8b2436]">
+                    {item.code}
+                  </p>
+                  <h2 className="mt-2 text-2xl font-semibold text-[#292326]">
+                    {item.title}
+                  </h2>
+                  <p className="mt-3 text-sm leading-7 text-[#777176]">
+                    {item.summary}
+                  </p>
+
+                  <ul className="mt-4 space-y-2 border-t border-[#e8e1e2] pt-4 text-xs leading-6 text-[#292326]">
+                    {item.points.map((point) => (
+                      <li key={point} className="flex gap-2">
+                        <span className="font-semibold text-[#8b2436]">•</span>
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <section className="mt-16 rounded-2xl border border-[#e8e1e2] bg-white/95 p-6 md:p-10">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#8b2436]">
+                Timeline Konsep
               </p>
-              <h2 className="mt-2 text-2xl font-semibold text-[#292326]">
-                {item.title}
+              <h2 className="mt-2 text-2xl font-semibold text-[#292326] md:text-3xl">
+                Alur Besar Perjalanan tripleS
               </h2>
-              <p className="mt-3 text-sm leading-7 text-[#777176]">
-                {item.summary}
+              <p className="mt-2 text-sm leading-7 text-[#777176]">
+                Gambaran umum tahapan konsep untuk membantu pembaca baru mengikuti
+                bagaimana elemen-elemen tripleS saling terhubung.
               </p>
-
-              <ul className="mt-4 space-y-2 border-t border-[#e8e1e2] pt-4 text-xs leading-6 text-[#292326]">
-                {item.points.map((point) => (
-                  <li key={point} className="flex gap-2">
-                    <span className="font-semibold text-[#8b2436]">•</span>
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
-          </article>
-        ))}
+
+            <div className="mt-8 grid gap-6 md:grid-cols-3">
+              {TIMELINE_MILESTONES.map((step) => (
+                <div
+                  key={step.title}
+                  className="rounded-xl border border-[#e8e1e2] bg-[#f8f6f5]/95 p-5"
+                >
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8b2436]">
+                    {step.phase}
+                  </p>
+                  <h3 className="mt-2 text-lg font-semibold text-[#292326]">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-[#777176]">
+                    {step.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            {/* Navigasi kiri & kanan di bawah konten */}
+            <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-[#e8e1e2] pt-6">
+              <Link
+                to="/profile"
+                className="rounded-full bg-[#8b2436] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-[#681a29]"
+              >
+                ← Lihat Profil 24 S
+              </Link>
+              <Link
+                to="/music"
+                className="rounded-full bg-[#292326] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-[#8b2436]"
+              >
+                Jelajahi Music →
+              </Link>
+            </div>
+          </section>
+        </div>
       </div>
-
-      <section className="mt-16 border border-[#e8e1e2] bg-white p-6 md:p-10">
-        <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#8b2436]">
-            Timeline Konsep
-          </p>
-          <h2 className="mt-2 text-2xl font-semibold text-[#292326] md:text-3xl">
-            Alur Besar Perjalanan tripleS
-          </h2>
-          <p className="mt-2 text-sm leading-7 text-[#777176]">
-            Gambaran umum tahapan konsep untuk membantu pembaca baru mengikuti
-            bagaimana elemen-elemen tripleS saling terhubung.
-          </p>
-        </div>
-
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-          {TIMELINE_MILESTONES.map((step) => (
-            <div
-              key={step.title}
-              className="border border-[#e8e1e2] bg-[#f8f6f5] p-5"
-            >
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8b2436]">
-                {step.phase}
-              </p>
-              <h3 className="mt-2 text-lg font-semibold text-[#292326]">
-                {step.title}
-              </h3>
-              <p className="mt-2 text-sm leading-6 text-[#777176]">
-                {step.detail}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-10 flex flex-wrap gap-3 border-t border-[#e8e1e2] pt-6">
-          <Link
-            to="/profile"
-            className="bg-[#8b2436] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-[#681a29]"
-          >
-            Lihat Profil 24 S →
-          </Link>
-          <Link
-            to="/music"
-            className="border border-[#e8e1e2] bg-[#f8f6f5] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#292326] transition hover:border-[#8b2436] hover:text-[#8b2436]"
-          >
-            Jelajahi Music →
-          </Link>
-        </div>
-      </section>
     </div>
   )
 }

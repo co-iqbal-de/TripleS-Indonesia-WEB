@@ -1,3 +1,4 @@
+
 import { NavLink } from 'react-router-dom'
 
 const navItems = [
@@ -12,26 +13,32 @@ const navItems = [
 
 function Navbar() {
   return (
-    <header className="sticky top-0 z-50 border-b border-[#e8e1e2] bg-[#f8f6f5]/95 backdrop-blur">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-        <NavLink to="/" className="text-xl font-bold tracking-wider text-[#8b2436]">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#151313]/95 text-[#eee9e6] backdrop-blur-xl">
+      <nav className="flex w-full items-center justify-between gap-8 px-6 py-5 md:px-10 lg:px-12">
+
+        {/* LOGO */}
+        <NavLink
+          to="/"
+          className="shrink-0 text-3xl font-semibold tracking-tight text-white transition duration-300 hover:text-[#c18b96] md:text-4xl"
+        >
           tripleS
-          <span className="ml-2 text-xs font-normal tracking-normal text-[#777]">
+          <span className="ml-2 text-[10px] font-normal tracking-[0.2em] text-[#a69b9b] md:text-xs">
             INDONESIA
           </span>
         </NavLink>
 
-        <div className="hidden items-center gap-6 md:flex">
+        {/* NAVIGATION */}
+        <div className="flex min-w-0 items-center gap-5 overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:gap-7">
           {navItems.map((item) => (
             <NavLink
               key={item.path}
               to={item.path}
               end={item.path === '/'}
               className={({ isActive }) =>
-                `text-sm transition-colors ${
+                `relative shrink-0 py-2 text-xs tracking-wide transition-colors duration-200 md:text-sm after:absolute after:bottom-0 after:left-0 after:h-[2px] after:bg-[#a66c79] after:transition-all after:duration-300 ${
                   isActive
-                    ? 'font-semibold text-[#8b2436]'
-                    : 'text-[#5c5558] hover:text-[#8b2436]'
+                    ? 'font-semibold text-white after:w-full'
+                    : 'text-[#aaa0a0] after:w-0 hover:text-white hover:after:w-full'
                 }`
               }
             >
@@ -39,6 +46,7 @@ function Navbar() {
             </NavLink>
           ))}
         </div>
+
       </nav>
     </header>
   )
