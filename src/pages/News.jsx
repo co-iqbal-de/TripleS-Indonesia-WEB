@@ -3,10 +3,10 @@ import { Link } from 'react-router-dom'
 import ot24Wallpaper from '../assets/ot24.jpeg'
 
 const NEWS_CATEGORIES = [
-  { id: 'all', label: 'Semua' },
-  { id: 'announcement', label: 'Announcement' },
-  { id: 'comeback', label: 'Comeback' },
-  { id: 'event', label: 'Event' },
+  { id: 'all', label: 'ALL' },
+  { id: 'announcement', label: 'ANNOUNCEMENT' },
+  { id: 'comeback', label: 'COMEBACK' },
+  { id: 'event', label: 'EVENT' },
 ]
 
 const NEWS_ITEMS = [
@@ -61,34 +61,50 @@ function News() {
   }, [selectedCategory, searchQuery])
 
   return (
-    <div className="relative min-h-screen bg-[#171415] text-white">
+    <div className="relative min-h-screen bg-[#cdc3c6] text-[#292326]">
       {/* Wallpaper halus */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center opacity-10"
+        className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center opacity-15"
         style={{ backgroundImage: `url(${ot24Wallpaper})` }}
       />
 
       {/* Konten halaman di atas wallpaper */}
-      <div className="relative z-10">
-        <div className="mx-auto max-w-7xl px-6 py-16">
-          <div className="max-w-3xl">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#e8a0ad]">
+      <div className="relative z-10 min-h-screen bg-[#cdc3c6]/88 py-14">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="text-center">
+            <h1 className="text-3xl font-normal tracking-wide text-[#292326] md:text-4xl">
               News
-            </p>
-
-            <h1 className="text-3xl font-semibold tracking-tight text-white md:text-5xl">
-              Kabar & Pengumuman tripleS
             </h1>
-
-            <p className="mt-4 text-sm leading-7 text-white/80 md:text-base">
-              Ikuti ringkasan berita, jadwal comeback, dan informasi event tripleS
-              yang disusun rapi dalam bahasa Indonesia.
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-[#292326]/85">
+              Ringkasan kabar, jadwal comeback, dan informasi event tripleS yang
+              disusun rapi dalam bahasa Indonesia.
             </p>
-          </div>
 
-          <div className="mt-10 flex flex-col gap-4 rounded-2xl border border-[#e8e1e2] bg-white/95 p-5 md:flex-row md:items-center md:justify-between">
-            <div className="w-full md:max-w-sm">
+            {/* Filter Kategori */}
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+              {NEWS_CATEGORIES.map((cat) => {
+                const isActive = selectedCategory === cat.id
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setSelectedCategory(cat.id)}
+                    style={isActive ? { color: '#ffffff' } : { color: '#292326' }}
+                    className={`rounded-full px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] transition ${
+                      isActive
+                        ? 'bg-[#8b2436]'
+                        : 'bg-[#f8f6f5] hover:bg-white'
+                    }`}
+                  >
+                    {cat.label}
+                  </button>
+                )
+              })}
+            </div>
+
+            {/* Kolom Pencarian */}
+            <div className="mx-auto mt-5 max-w-md">
               <label htmlFor="news-search" className="sr-only">
                 Cari berita atau pengumuman
               </label>
@@ -98,34 +114,15 @@ function News() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Cari judul atau topik berita..."
-                className="w-full rounded-full border border-[#e8e1e2] bg-[#f8f6f5] px-4 py-2.5 text-sm text-[#292326] placeholder:text-[#777176] focus:border-[#8b2436] focus:outline-none"
+                style={{ color: '#292326' }}
+                className="w-full rounded-full border border-[#b8adb0] bg-[#f8f6f5] px-4 py-2 text-sm placeholder:text-[#655d5e] focus:border-[#8b2436] focus:outline-none"
               />
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              {NEWS_CATEGORIES.map((cat) => {
-                const isActive = selectedCategory === cat.id
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => setSelectedCategory(cat.id)}
-                    className={`rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition ${
-                      isActive
-                        ? 'bg-[#8b2436] text-white'
-                        : 'border border-[#e8e1e2] bg-[#f8f6f5] text-[#292326] hover:border-[#8b2436] hover:text-[#8b2436]'
-                    }`}
-                  >
-                    {cat.label}
-                  </button>
-                )
-              })}
             </div>
           </div>
 
           {filteredNews.length === 0 ? (
-            <div className="mt-10 rounded-2xl border border-[#e8e1e2] bg-white/95 p-10 text-center">
-              <p className="text-base font-semibold text-[#292326]">
+            <div className="mt-10 rounded-xl bg-[#f8f6f5]/95 p-10 text-center shadow-xs">
+              <p className="text-base font-medium text-[#292326]">
                 Tidak ada berita yang cocok dengan pencarian atau kategori.
               </p>
               <button
@@ -134,35 +131,36 @@ function News() {
                   setSearchQuery('')
                   setSelectedCategory('all')
                 }}
-                className="mt-4 rounded-full border border-[#e8e1e2] bg-[#f8f6f5] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.15em] text-[#8b2436] transition hover:border-[#8b2436] hover:bg-[#8b2436] hover:text-white"
+                style={{ color: '#ffffff' }}
+                className="mt-4 rounded-full bg-[#8b2436] px-5 py-2 text-xs font-semibold uppercase tracking-[0.18em] transition hover:bg-[#681a29]"
               >
                 Reset Filter
               </button>
             </div>
           ) : (
-            <div className="mt-10 grid gap-6 md:grid-cols-3">
+            <div className="mt-10 grid gap-7 md:grid-cols-3">
               {filteredNews.map((item) => (
                 <article
                   key={item.id}
-                  className="flex flex-col justify-between rounded-2xl border border-[#e8e1e2] bg-white/95 p-6"
+                  className="flex flex-col justify-between overflow-hidden rounded-xl bg-[#f8f6f5]/95 shadow-xs transition hover:shadow-md"
                 >
-                  <div>
-                    <span className="inline-block rounded-full bg-[#f8f6f5] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8b2436]">
+                  <div className="p-6">
+                    <span className="inline-block rounded-full bg-[#e8e1e2] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8b2436]">
                       {item.categoryLabel}
                     </span>
 
-                    <h2 className="mt-4 text-xl font-semibold leading-snug text-[#292326]">
+                    <h2 className="mt-4 text-lg font-semibold leading-snug text-[#292326]">
                       {item.title}
                     </h2>
 
-                    <p className="mt-3 text-sm leading-7 text-[#777176]">
+                    <p className="mt-3 text-xs leading-6 text-[#5e575b] sm:text-sm">
                       {item.summary}
                     </p>
                   </div>
 
-                  <div className="mt-6 border-t border-[#e8e1e2] pt-4 text-xs text-[#777176]">
+                  <div className="border-t border-[#e8e1e2] bg-[#ece6e7] px-6 py-3.5 text-xs text-[#5e575b]">
                     Keterangan:{' '}
-                    <span className="font-medium text-[#292326]">
+                    <span className="font-semibold text-[#292326]">
                       {item.sourceLabel}
                     </span>
                   </div>
@@ -172,16 +170,18 @@ function News() {
           )}
 
           {/* Navigasi kiri & kanan di bawah konten */}
-          <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-8">
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-[#b8adb0] pt-8">
             <Link
               to="/music"
-              className="rounded-full bg-[#8b2436] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-[#681a29]"
+              style={{ color: '#ffffff' }}
+              className="rounded-full bg-[#8b2436] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition hover:bg-[#681a29]"
             >
               ← Katalog Music
             </Link>
             <Link
               to="/universe"
-              className="rounded-full border border-white/30 bg-white/10 px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition hover:border-[#e8a0ad] hover:bg-white/20"
+              style={{ color: '#ffffff' }}
+              className="rounded-full bg-[#292326] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition hover:bg-[#8b2436]"
             >
               Konsep Universe →
             </Link>
