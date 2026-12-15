@@ -134,7 +134,7 @@ function getMemberSlug(member) {
 }
 
 function Home() {
-const [expandedNewsId, setExpandedNewsId] = useState(null)
+  const [expandedNewsId, setExpandedNewsId] = useState(null)
   const [selectedMember, setSelectedMember] = useState(null)
   const [activeMovie, setActiveMovie] = useState(null)
 
@@ -165,11 +165,10 @@ const [expandedNewsId, setExpandedNewsId] = useState(null)
 
   return (
     <div className="relative bg-[#171415] text-[#292326]">
-      {/* WALLPAPER FOTO SAAT DI-SCROLL */}
-{/* WALLPAPER FULL SAAT DI-SCROLL */}
+      {/* WALLPAPER FULL SAAT DI-SCROLL */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center opacity-50 transition-opacity duration-300"
+        className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center opacity-50"
         style={{ backgroundImage: `url(${HERO_WALLPAPER_URL})` }}
       />
       <div
@@ -177,7 +176,7 @@ const [expandedNewsId, setExpandedNewsId] = useState(null)
         className="pointer-events-none fixed inset-0 z-[1] bg-[#151313]/35"
       />
 
-      {/* 1. HERO SECTION (STICKY AGAR KETUTUP SECTION BERIKUTNYA SAAT DI-SCROLL) */}
+      {/* 1. HERO SECTION */}
       <section className="sticky top-[68px] z-10 bg-[#171415] text-white md:top-[76px]">
         <div className="mx-auto max-w-6xl px-6 py-10 md:py-14">
           <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
@@ -193,23 +192,24 @@ const [expandedNewsId, setExpandedNewsId] = useState(null)
             <div className="flex flex-wrap gap-2.5">
               <a
                 href="#home-profile"
-                className="rounded-full border border-white/35 bg-transparent px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white transition duration-200 hover:border-[#8b2436] hover:bg-[#8b2436]"
+                className="rounded-full border border-white/35 bg-transparent px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white transition-colors duration-200 hover:border-[#8b2436] hover:bg-[#8b2436]"
               >
                 Explore 24 S
               </a>
               <Link
                 to="/universe"
-                className="rounded-full border border-white/15 bg-white/5 px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/85 transition duration-200 hover:border-white hover:bg-white/15 hover:text-white"
+                className="rounded-full border border-white/15 bg-white/5 px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/85 transition-colors duration-200 hover:border-white hover:bg-white/15 hover:text-white"
               >
                 Universe
               </Link>
             </div>
           </div>
 
-          <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#262023] shadow-2xl">
+          <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#262023] shadow-xl">
             <img
               src={HERO_WALLPAPER_URL}
               alt="tripleS OT24 official group visual"
+              decoding="async"
               className="h-full w-full object-cover object-center"
             />
           </div>
@@ -222,7 +222,7 @@ const [expandedNewsId, setExpandedNewsId] = useState(null)
                 target="_blank"
                 rel="noreferrer"
                 aria-label={item.name}
-                className="group flex flex-col items-center text-white/90 transition duration-200 hover:text-[#e8a0ad]"
+                className="group flex flex-col items-center text-white/90 transition-colors duration-200 hover:text-[#e8a0ad]"
               >
                 <span className="flex h-6 items-center justify-center">
                   <SocialIcon type={item.type} />
@@ -238,8 +238,8 @@ const [expandedNewsId, setExpandedNewsId] = useState(null)
         </div>
       </section>
 
-      {/* 2. NEWS SECTION (MENUTUPI HERO SAAT DI-SCROLL) */}
-      <section className="relative z-20 bg-[#e8e1e2]/65 py-16 shadow-[0_-14px_32px_rgba(0,0,0,0.12)] backdrop-blur-[2px]">
+      {/* 2. NEWS SECTION */}
+      <section className="relative z-20 bg-[#e8e1e2]/85 py-16 shadow-[0_-10px_24px_rgba(0,0,0,0.1)]">
         <div className="mx-auto max-w-5xl px-6">
           <div className="text-center">
             <h2 className="text-3xl font-semibold tracking-tight text-[#292326] md:text-4xl">
@@ -253,7 +253,7 @@ const [expandedNewsId, setExpandedNewsId] = useState(null)
               return (
                 <div
                   key={item.id}
-                  className="overflow-hidden bg-white shadow-xs transition-colors duration-200 hover:bg-white"
+                  className="overflow-hidden bg-white shadow-xs"
                 >
                   <button
                     type="button"
@@ -274,14 +274,14 @@ const [expandedNewsId, setExpandedNewsId] = useState(null)
                       <span className="bg-[#f8f6f5] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8b2436]">
                         {item.badge}
                       </span>
-                      <span className="text-base font-light text-[#292326] transition-transform duration-300">
+                      <span className="text-base font-light text-[#292326]">
                         {isOpen ? '−' : '+'}
                       </span>
                     </div>
                   </button>
 
                   <div
-                    className={`grid transition-all duration-300 ease-out ${
+                    className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
                       isOpen
                         ? 'grid-rows-[1fr] opacity-100'
                         : 'grid-rows-[0fr] opacity-0'
@@ -301,7 +301,7 @@ const [expandedNewsId, setExpandedNewsId] = useState(null)
           <div className="mt-9 text-center">
             <Link
               to="/news"
-              className="inline-block rounded-full border border-[#292326]/40 bg-white px-9 py-2.5 text-xs font-medium tracking-[0.18em] text-[#292326] transition duration-200 hover:border-[#8b2436] hover:bg-[#8b2436] hover:text-white"
+              className="inline-block rounded-full border border-[#292326]/40 bg-white px-9 py-2.5 text-xs font-medium tracking-[0.18em] text-[#292326] transition-colors duration-200 hover:border-[#8b2436] hover:bg-[#8b2436] hover:text-white"
             >
               View More
             </Link>
@@ -309,105 +309,108 @@ const [expandedNewsId, setExpandedNewsId] = useState(null)
         </div>
       </section>
 
-{/* 3. MOVIE SECTION */}
-   <section className="relative z-20 bg-[#cfc5c7]/80 py-16 shadow-[0_-14px_32px_rgba(0,0,0,0.12)] backdrop-blur-[2px]">
-     <div className="mx-auto max-w-6xl px-6">
-       <div className="text-center">
-         <h2 className="text-3xl font-normal tracking-wide text-white drop-shadow-xs md:text-4xl">
-           Movie
-         </h2>
-       </div>
+      {/* 3. MOVIE SECTION */}
+      <section className="relative z-20 bg-[#cfc5c7]/90 py-16 shadow-[0_-10px_24px_rgba(0,0,0,0.1)]">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="text-center">
+            <h2 className="text-3xl font-normal tracking-wide text-white drop-shadow-xs md:text-4xl">
+              Movie
+            </h2>
+          </div>
 
-       <div className="mt-8 grid gap-6 md:grid-cols-2">
-         {HOME_MOVIES.map((movie) => {
-           const isMauve = movie.variant === 'mauve'
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            {HOME_MOVIES.map((movie) => {
+              const isMauve = movie.variant === 'mauve'
 
-           return (
-             <button
-               key={movie.id}
-               type="button"
-               onClick={() => setActiveMovie(movie)}
-               className="group block overflow-hidden text-left shadow-xs transition duration-200 hover:-translate-y-0.5 hover:shadow-md focus:outline-none"
-             >
-               <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#292326]">
-              <img
-                src={movie.thumbnailUrl || HERO_WALLPAPER_URL}
-                alt={movie.title}
-                onError={(e) => {
-                  if (e.currentTarget.src.includes('maxresdefault.jpg')) {
-                    e.currentTarget.src = e.currentTarget.src.replace(
-                      'maxresdefault.jpg',
-                      'hqdefault.jpg'
-                    )
-                  }
-                }}
-                className="h-full w-full object-cover object-center transition duration-300 group-hover:scale-[1.03]"
-              />
+              return (
+                <button
+                  key={movie.id}
+                  type="button"
+                  onClick={() => setActiveMovie(movie)}
+                  className="group block overflow-hidden text-left shadow-xs transition-shadow duration-200 hover:shadow-md focus:outline-none"
+                >
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#292326]">
+                    <img
+                      src={movie.thumbnailUrl || HERO_WALLPAPER_URL}
+                      alt={movie.title}
+                      loading="lazy"
+                      decoding="async"
+                      onError={(e) => {
+                        if (e.currentTarget.src.includes('maxresdefault.jpg')) {
+                          e.currentTarget.src = e.currentTarget.src.replace(
+                            'maxresdefault.jpg',
+                            'hqdefault.jpg'
+                          )
+                        }
+                      }}
+                      className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
+                    />
 
-                 {/* Badge OFFICIAL di pojok kiri bawah ala referensi */}
-                 <div className="pointer-events-none absolute bottom-3 left-3 flex flex-col items-start">
-                   <span className="bg-[#151313]/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-white">
-                     {movie.badge}
-                   </span>
-                 </div>
-               </div>
+                    <div className="pointer-events-none absolute bottom-3 left-3 flex flex-col items-start">
+                      <span className="bg-[#151313]/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-white">
+                        {movie.badge}
+                      </span>
+                    </div>
+                  </div>
 
-               <div
-                 className={`flex items-center justify-between gap-4 px-5 py-4 transition-colors duration-200 ${
-                   isMauve
-                     ? 'bg-[#b7aeaf] text-white'
-                     : 'bg-[#f4f1f1] text-[#cfc5c7]'
-                 }`}
-               >
-                 <div className="min-w-0">
-                   <h3
-                     className={`truncate text-sm font-medium transition-colors ${
-                       isMauve
-                         ? 'text-white group-hover:text-[#ffd6de]'
-                         : 'text-[#cfc5c7] group-hover:text-[#8b2436]'
-                     }`}
-                   >
-                     {movie.title}
-                   </h3>
-                   <p
-                     className={`mt-1 text-xs tracking-wider ${
-                       isMauve ? 'text-white/80' : 'text-[#dcd4d6]'
-                     }`}
-                   >
-                     {movie.date}
-                   </p>
-                 </div>
+                  <div
+                    className={`flex items-center justify-between gap-4 px-5 py-4 transition-colors duration-200 ${
+                      isMauve
+                        ? 'bg-[#b7aeaf] text-white'
+                        : 'bg-[#f4f1f1] text-[#292326]'
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <h3
+                        className={`truncate text-sm font-medium transition-colors ${
+                          isMauve
+                            ? 'text-white group-hover:text-[#ffd6de]'
+                            : 'text-[#292326] group-hover:text-[#8b2436]'
+                        }`}
+                      >
+                        {movie.title}
+                      </h3>
+                      <p
+                        className={`mt-1 text-xs tracking-wider ${
+                          isMauve ? 'text-white/80' : 'text-[#777176]'
+                        }`}
+                      >
+                        {movie.date}
+                      </p>
+                    </div>
 
-                 <span
-                   aria-hidden="true"
-                   className={`flex h-9 w-9 shrink-0 items-center justify-center text-xs transition duration-200 group-hover:bg-[#8b2436] group-hover:text-white ${
-                     isMauve
-                       ? 'bg-white text-[#b7aeaf]'
-                       : 'bg-[#dcd4d6] text-white'
-                   }`}
-                 >
-                   ▶
-                 </span>
-               </div>
-             </button>
-           )
-         })}
-       </div>
+                    <span
+                      aria-hidden="true"
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center text-xs transition-colors duration-200 group-hover:bg-[#8b2436] group-hover:text-white ${
+                        isMauve
+                          ? 'bg-white text-[#b7aeaf]'
+                          : 'bg-[#b7aeaf] text-white'
+                      }`}
+                    >
+                      ▶
+                    </span>
+                  </div>
+                </button>
+              )
+            })}
+          </div>
 
-       <div className="mt-9 text-center">
-         <Link
-           to="/music"
-           className="inline-block rounded-full border border-white/80 bg-transparent px-9 py-2.5 text-xs font-medium tracking-[0.14em] text-white transition duration-200 hover:border-[#8b2436] hover:bg-[#8b2436] hover:text-white"
-         >
-           View More
-         </Link>
-       </div>
-     </div>
-   </section>
-```[cite: 13]
+          <div className="mt-9 text-center">
+            <Link
+              to="/music"
+              className="inline-block rounded-full border border-white/80 bg-transparent px-9 py-2.5 text-xs font-medium tracking-[0.14em] text-white transition-colors duration-200 hover:border-[#8b2436] hover:bg-[#8b2436] hover:text-white"
+            >
+              View More
+            </Link>
+          </div>
+        </div>
+      </section>
 
-      {/* 4. PROFILE SECTION (HOVER SEPERTI FOTO KE-4) */}
-      <section id="home-profile" className="relative z-20 bg-[#e8e1e2]/95 py-16 shadow-[0_-14px_32px_rgba(0,0,0,0.12)] backdrop-blur-[1px]">
+      {/* 4. PROFILE SECTION */}
+      <section
+        id="home-profile"
+        className="relative z-20 bg-[#e8e1e2]/95 py-16 shadow-[0_-10px_24px_rgba(0,0,0,0.1)]"
+      >
         <div className="mx-auto max-w-6xl px-6">
           <div className="text-center">
             <h2 className="text-3xl font-semibold tracking-tight text-[#292326] md:text-4xl">
@@ -423,19 +426,31 @@ const [expandedNewsId, setExpandedNewsId] = useState(null)
                 onClick={() => setSelectedMember(member)}
                 className="group relative flex aspect-[3/4] flex-col justify-between overflow-hidden bg-[#d5cbcd] text-left focus:outline-none"
               >
-                <div className="relative z-10 flex justify-end p-4 transition-opacity duration-300 group-hover:opacity-0">
+                {member.photo && (
+                  <img
+                    src={member.photo}
+                    alt={member.name}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                  />
+                )}
+
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/35" />
+
+                <div className="relative z-10 flex justify-end p-4 transition-opacity duration-200 group-hover:opacity-0">
                   <span className="text-lg font-medium tracking-wider text-white drop-shadow-sm sm:text-2xl">
                     {member.number}
                   </span>
                 </div>
 
-                <div className="absolute inset-0 flex items-center justify-center bg-[#b9adb0]/65 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                <div className="absolute inset-0 z-10 flex items-center justify-center bg-[#b9adb0]/65 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                   <span className="text-5xl font-light tracking-wider text-white sm:text-6xl">
                     {member.number}
                   </span>
                 </div>
 
-                <div className="relative z-10 bg-[#9d8f93]/85 px-3 py-3 text-center text-white backdrop-blur-[1px]">
+                <div className="relative z-10 bg-[#9d8f93]/90 px-3 py-3 text-center text-white">
                   <p className="text-sm font-medium tracking-wide sm:text-base">
                     {member.name}
                   </p>
@@ -451,7 +466,7 @@ const [expandedNewsId, setExpandedNewsId] = useState(null)
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              className="inline-block rounded-full border border-[#292326] bg-white px-10 py-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#292326] transition duration-200 hover:border-[#8b2436] hover:bg-[#8b2436] hover:text-white"
+              className="inline-block rounded-full border border-[#292326] bg-white px-10 py-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#292326] transition-colors duration-200 hover:border-[#8b2436] hover:bg-[#8b2436] hover:text-white"
             >
               TOP
             </button>
@@ -462,31 +477,43 @@ const [expandedNewsId, setExpandedNewsId] = useState(null)
       {/* POP-UP PLAYER MOVIE */}
       {activeMovie && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
           onClick={() => setActiveMovie(null)}
         >
           <div
             className="relative w-full max-w-4xl overflow-hidden rounded-2xl bg-[#1b1719] text-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
-              <div>
+            <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-3.5">
+              <div className="min-w-0">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#e8a0ad]">
                   {activeMovie.badge} · {activeMovie.date}
                 </p>
-                <h3 className="mt-0.5 text-sm font-semibold text-white sm:text-base">
+                <h3 className="mt-0.5 truncate text-sm font-semibold text-white sm:text-base">
                   {activeMovie.title}
                 </h3>
               </div>
 
-              <button
-                type="button"
-                onClick={() => setActiveMovie(null)}
-                aria-label="Tutup player video"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-xl font-light text-white transition hover:bg-[#8b2436]"
-              >
-                ×
-              </button>
+              <div className="flex shrink-0 items-center gap-2">
+                {activeMovie.officialUrl && (
+                  <a
+                    href={activeMovie.officialUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="rounded-full border border-white/20 bg-white/5 px-3.5 py-1.5 text-[11px] font-medium text-white/90 transition-colors hover:border-[#e8a0ad] hover:text-[#e8a0ad]"
+                  >
+                    YouTube ↗
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setActiveMovie(null)}
+                  aria-label="Tutup player video"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-xl font-light text-white transition-colors hover:bg-[#8b2436]"
+                >
+                  ×
+                </button>
+              </div>
             </div>
 
             {activeMovie.youtubeEmbedUrl ? (
@@ -507,17 +534,11 @@ const [expandedNewsId, setExpandedNewsId] = useState(null)
                 <h4 className="mt-4 text-lg font-medium text-white sm:text-xl">
                   {activeMovie.title}
                 </h4>
-                <p className="mt-2 max-w-md text-xs leading-6 text-white/75">
-                  Isi properti <code className="text-[#e8a0ad]">youtubeEmbedUrl</code>{' '}
-                  pada <code className="text-[#e8a0ad]">HOME_MOVIES</code> dengan URL{' '}
-                  <code className="text-[#e8a0ad]">https://www.youtube.com/embed/...</code>{' '}
-                  agar video langsung bisa diputar di pop-up ini.
-                </p>
                 <a
                   href={activeMovie.officialUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-6 rounded-full border border-white/35 px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-white transition hover:border-[#8b2436] hover:bg-[#8b2436]"
+                  className="mt-6 rounded-full border border-white/35 px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:border-[#8b2436] hover:bg-[#8b2436]"
                 >
                   Buka di YouTube Resmi ↗
                 </a>
@@ -527,10 +548,10 @@ const [expandedNewsId, setExpandedNewsId] = useState(null)
         </div>
       )}
 
-      {/* MODAL MEMBER (DESAIN CLEAN SPLIT ALA FOTO KE-3) */}
+      {/* MODAL MEMBER */}
       {selectedMember && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#5a5054]/75 p-4 backdrop-blur-[1px]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#5a5054]/75 p-4"
           onClick={() => setSelectedMember(null)}
         >
           <div
@@ -541,18 +562,28 @@ const [expandedNewsId, setExpandedNewsId] = useState(null)
               type="button"
               onClick={() => setSelectedMember(null)}
               aria-label="Tutup modal member"
-              className="absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center text-2xl font-light text-[#8b8286] transition hover:text-[#292326] md:text-white md:hover:text-white/80"
+              className="absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center text-2xl font-light text-[#8b8286] transition-colors hover:text-[#292326] md:text-white md:hover:text-white/80"
             >
               ×
             </button>
 
-            <div className="flex min-h-[280px] flex-col items-center justify-center bg-[#cfc4c7] p-8 md:min-h-[420px]">
-              <span className="text-6xl font-light tracking-wider text-white sm:text-7xl">
-                {selectedMember.number}
-              </span>
-              <span className="mt-3 text-xs uppercase tracking-[0.24em] text-white/85">
-                {selectedMember.name}
-              </span>
+            <div className="relative flex min-h-[280px] flex-col items-center justify-center overflow-hidden bg-[#cfc4c7] p-8 md:min-h-[420px]">
+              {selectedMember.photo && (
+                <img
+                  src={selectedMember.photo}
+                  alt={selectedMember.name}
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full object-cover object-top"
+                />
+              )}
+              <div className="relative z-10 flex flex-col items-center bg-black/35 px-4 py-2">
+                <span className="text-5xl font-light tracking-wider text-white sm:text-6xl">
+                  {selectedMember.number}
+                </span>
+                <span className="mt-1 text-xs uppercase tracking-[0.24em] text-white/90">
+                  {selectedMember.name}
+                </span>
+              </div>
             </div>
 
             <div className="flex flex-col items-center justify-center bg-white px-8 py-12 text-center md:px-12">
@@ -574,7 +605,7 @@ const [expandedNewsId, setExpandedNewsId] = useState(null)
                 <Link
                   to={`/profile/${getMemberSlug(selectedMember)}`}
                   onClick={() => setSelectedMember(null)}
-                  className="rounded-full border border-[#292326]/30 px-6 py-2 text-[11px] font-medium uppercase tracking-[0.2em] text-[#3a3437] transition hover:border-[#8b2436] hover:bg-[#8b2436] hover:text-white"
+                  className="rounded-full border border-[#292326]/30 px-6 py-2 text-[11px] font-medium uppercase tracking-[0.2em] text-[#3a3437] transition-colors hover:border-[#8b2436] hover:bg-[#8b2436] hover:text-white"
                 >
                   Profil Lengkap →
                 </Link>
